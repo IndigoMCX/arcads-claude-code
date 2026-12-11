@@ -231,6 +231,12 @@ Output is image files. Pair with the `meta-ad-builder` skill to publish as pause
 
 Lock cast sheet → ChatGPT Image 2 storyboard stills (sequential, prior frame as ref for identity lock, max 5 `referenceImages`) → Seedance 2.0 image-to-video per beat → ffmpeg stitch + burn captions. See `shared/skills/pixar-style-ad/prompting/guide.md`.
 
+#### 3D explainer Shorts and product ads
+
+> "Make a 30-second 3D explainer ad for a refillable soap pump. Follow one drop through the valve, then return to the sink."
+
+The [3D Explainer Shorts skill](skills/arcads-3d-explainer/SKILL.md) turns one hidden mechanism into a timed shot plan. Use HappyWan for the character scenes and check that the cutaway shows what caused the result, even with the sound off.
+
 #### Claymation / Aardman-style ad
 
 > "Make a claymation ad — sculpted plasticine characters, narrator-driven, 60–115s"
@@ -290,6 +296,7 @@ The cross-API `meta-ad-builder` skill (in `shared/skills/`) takes a finished cre
 | `skills/image-ad-clone/` | Reverse-engineer an existing ad image into a reusable library entry. Backend-agnostic — asks at Phase 1 whether to validate via gpt-image-2 or Nano Banana, optionally cross-validates against the other at Phase 8. |
 | `shared/skills/image-ad-prompting/` | Shared brain for the image-ad ecosystem: 37 validated templates, safety suffixes, entry format, `OVERVIEW.md`. |
 | `shared/skills/pixar-style-ad/` | Cross-API recipe: 8-beat anthropomorphized mascot ad via GPT Image 2 storyboard + Seedance 2.0 i2v. |
+| [`skills/arcads-3d-explainer/`](skills/arcads-3d-explainer/SKILL.md) | Vertical 3D explainers and product ads, with a worked shot plan, timing validator and HappyWan production guide. |
 | `shared/skills/claymation-ad/` | Cross-API recipe: Aardman-style 8-beat clay narrative ad; same backbone as Pixar with stop-motion judder option. |
 | `shared/skills/caption-video/` | Out-of-band post step: HyperFrames + Whisper + ffmpeg chroma-key to burn captions onto any finished MP4. |
 | `shared/skills/meta-ad-builder/` | Publish finished creatives as paused Meta ads via the Meta Marketing API. |
